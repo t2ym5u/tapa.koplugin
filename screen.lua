@@ -152,6 +152,14 @@ function TapaScreen:onCellAction(r, c)
     self:refreshActionBar()
 end
 
+-- Records (game-common's puzzle_stats.lua): nil until the player solves the
+-- puzzle; a hint or the solution shown keeps it out of the
+-- records (no clock here).
+function TapaScreen:solveRecord()
+    if not self.board.solved then return nil end
+    return { size = T("%1×%1", self.board.n), level = self.board.difficulty }
+end
+
 function TapaScreen:isRoundOver()
     return self.board.solved
 end
